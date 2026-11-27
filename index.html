@@ -1,0 +1,675 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0C2340">
+  <title>Storm On Call — Never miss a storm lead</title>
+  <meta name="description" content="Storm On Call is an AI missed-call text-back and lead capture service for storm restoration and roofing contractors. When you miss a call, we text the caller back, capture the job details, and book the lead.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Ccircle cx='256' cy='256' r='256' fill='%230C2340'/%3E%3Ccircle cx='196' cy='200' r='50' fill='%23fff'/%3E%3Ccircle cx='256' cy='182' r='64' fill='%23fff'/%3E%3Ccircle cx='324' cy='202' r='48' fill='%23fff'/%3E%3Crect x='150' y='200' width='190' height='68' rx='34' fill='%23fff'/%3E%3Cpath d='M256 286 L398 408 L360 408 L256 326 L152 408 L114 408 Z' fill='%23fff'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --navy: #0C2340;
+      --navy-deep: #081628;
+      --storm: #1E4E79;
+      --steel: #3A6F8F;
+      --slate: #5B6B7C;
+      --mist: #E6EEF3;
+      --rule: #D0D7DE;
+      --white: #FFFFFF;
+      --ink: #0C2340;
+      --max: 72rem;
+      --radius: 0.75rem;
+      --shadow: 0 8px 30px rgba(12, 35, 64, 0.08);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    html, body { margin: 0; padding: 0; }
+    body {
+      font-family: "Source Sans 3", "Helvetica Neue", Arial, sans-serif;
+      font-size: 1.0625rem;
+      line-height: 1.6;
+      color: var(--ink);
+      background: var(--white);
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+    img, svg { max-width: 100%; display: block; }
+    a { color: var(--storm); }
+    a:hover { color: var(--navy); }
+    h1, h2, h3 { line-height: 1.15; letter-spacing: -0.02em; margin: 0 0 0.75rem; }
+    h1 { font-size: clamp(2.15rem, 5.2vw, 3.65rem); font-weight: 700; }
+    h2 { font-size: clamp(1.7rem, 3.2vw, 2.25rem); font-weight: 700; }
+    h3 { font-size: 1.2rem; font-weight: 700; }
+    p { margin: 0 0 1rem; }
+    p:last-child { margin-bottom: 0; }
+
+    .skip {
+      position: absolute;
+      left: -999px;
+      top: 0;
+      background: var(--white);
+      color: var(--navy);
+      padding: 0.5rem 1rem;
+      z-index: 100;
+    }
+    .skip:focus { left: 0.75rem; top: 0.75rem; }
+
+    .wrap {
+      width: min(100% - 2rem, var(--max));
+      margin-inline: auto;
+    }
+
+    /* Header */
+    header.site {
+      background: var(--navy);
+      color: var(--white);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      min-height: 4.25rem;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+      text-decoration: none;
+      color: var(--white);
+    }
+    .brand svg { width: 2.5rem; height: 2.5rem; flex-shrink: 0; }
+    .brand-name {
+      display: flex;
+      flex-direction: column;
+      line-height: 1;
+    }
+    .brand-name .storm {
+      font-weight: 700;
+      font-size: 1.05rem;
+      letter-spacing: 0.14em;
+    }
+    .brand-name .oncall {
+      font-weight: 700;
+      font-size: 0.68rem;
+      letter-spacing: 0.28em;
+      color: #9BB8CC;
+      margin-top: 0.2rem;
+    }
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+    .nav-phone {
+      color: var(--white);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.95rem;
+      letter-spacing: 0.01em;
+      white-space: nowrap;
+    }
+    .nav-phone:hover { color: var(--mist); }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 1rem;
+      line-height: 1;
+      padding: 0.9rem 1.25rem;
+      border-radius: 0.5rem;
+      border: 2px solid transparent;
+      transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
+    }
+    .btn:focus-visible, a:focus-visible, summary:focus-visible, button:focus-visible {
+      outline: 3px solid #7EB6D4;
+      outline-offset: 3px;
+    }
+    .btn-primary {
+      background: var(--white);
+      color: var(--navy);
+    }
+    .btn-primary:hover { background: var(--mist); color: var(--navy); }
+    .btn-secondary {
+      background: transparent;
+      color: var(--white);
+      border-color: rgba(255,255,255,0.45);
+    }
+    .btn-secondary:hover { border-color: var(--white); color: var(--white); background: rgba(255,255,255,0.06); }
+    .btn-solid {
+      background: var(--navy);
+      color: var(--white);
+      border-color: var(--navy);
+    }
+    .btn-solid:hover { background: var(--storm); border-color: var(--storm); color: var(--white); }
+    .btn-ghost {
+      background: transparent;
+      color: var(--navy);
+      border-color: var(--navy);
+    }
+    .btn-ghost:hover { background: var(--navy); color: var(--white); }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+
+    /* Hero */
+    .hero {
+      background:
+        radial-gradient(ellipse 80% 70% at 80% 10%, rgba(58, 111, 143, 0.35), transparent 55%),
+        radial-gradient(ellipse 60% 50% at 10% 90%, rgba(30, 78, 121, 0.45), transparent 50%),
+        var(--navy);
+      color: var(--white);
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-grid {
+      display: grid;
+      gap: 2.5rem;
+      padding: 3.25rem 0 4rem;
+      align-items: center;
+    }
+    .eyebrow {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #9BB8CC;
+      margin-bottom: 1rem;
+    }
+    .hero h1 { color: var(--white); max-width: none; }
+    .tagline {
+      font-size: clamp(1.2rem, 2.2vw, 1.5rem);
+      font-weight: 600;
+      color: #D6E6F0;
+      margin: 1rem 0 1.15rem;
+      letter-spacing: -0.01em;
+    }
+    .hero .lead {
+      color: #C5D4DE;
+      font-size: 1.12rem;
+      max-width: 38rem;
+      margin-bottom: 1.75rem;
+    }
+    .hero-mark {
+      justify-self: center;
+      width: min(100%, 22rem);
+      opacity: 0.95;
+    }
+    .hero-mark svg {
+      width: 100%;
+      height: auto;
+      filter: drop-shadow(0 18px 40px rgba(0,0,0,0.35));
+    }
+
+    /* Sections */
+    section { padding: 4rem 0; }
+    .section-intro { max-width: 40rem; margin-bottom: 2.25rem; }
+    .kicker {
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--storm);
+      margin-bottom: 0.6rem;
+    }
+    .lede { font-size: 1.125rem; color: var(--slate); }
+
+    .problem { background: var(--mist); }
+    .problem-grid {
+      display: grid;
+      gap: 1.25rem;
+    }
+    .card {
+      background: var(--white);
+      border: 1px solid var(--rule);
+      border-radius: var(--radius);
+      padding: 1.35rem 1.4rem;
+      box-shadow: var(--shadow);
+    }
+    .problem .card h3 { color: var(--navy); margin-bottom: 0.5rem; }
+    .problem .card p { color: #3e4d5a; }
+
+    .steps {
+      display: grid;
+      gap: 1.25rem;
+    }
+    .step {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 1rem 1.15rem;
+      padding: 1.5rem 1.4rem;
+      border: 1px solid var(--rule);
+      border-radius: var(--radius);
+      background: var(--white);
+    }
+    .step-num {
+      width: 2.6rem;
+      height: 2.6rem;
+      border-radius: 50%;
+      background: var(--navy);
+      color: var(--white);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 1.15rem;
+      flex-shrink: 0;
+    }
+    .step h3 { margin: 0.2rem 0 0.4rem; }
+    .step p { color: #3e4d5a; }
+
+    .benefits { background: var(--mist); }
+    .benefit-grid {
+      display: grid;
+      gap: 1.15rem;
+    }
+    .benefit {
+      background: var(--white);
+      border-top: 3px solid var(--steel);
+      border-radius: var(--radius);
+      padding: 1.35rem 1.3rem 1.4rem;
+      box-shadow: var(--shadow);
+    }
+    .benefit h3 { font-size: 1.12rem; }
+    .benefit p { color: #3e4d5a; font-size: 1rem; }
+
+    .audience .audience-box {
+      background: var(--navy);
+      color: var(--white);
+      border-radius: 1rem;
+      padding: 2rem 1.5rem;
+      display: grid;
+      gap: 1.5rem;
+    }
+    .audience h2 { color: var(--white); }
+    .audience .lede { color: #C5D4DE; }
+    .audience ul {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: grid;
+      gap: 0.85rem;
+    }
+    .audience li {
+      display: grid;
+      grid-template-columns: 1.1rem 1fr;
+      gap: 0.7rem;
+      align-items: start;
+      color: #E6EEF3;
+    }
+    .audience li::before {
+      content: "";
+      width: 0.55rem;
+      height: 0.55rem;
+      margin-top: 0.45rem;
+      background: #9BB8CC;
+      border-radius: 50%;
+    }
+
+    .faq { background: var(--mist); }
+    details.item {
+      background: var(--white);
+      border: 1px solid var(--rule);
+      border-radius: var(--radius);
+      padding: 0.15rem 1.15rem;
+      margin-bottom: 0.75rem;
+    }
+    details.item summary {
+      cursor: pointer;
+      font-weight: 700;
+      padding: 1rem 0;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+    }
+    details.item summary::-webkit-details-marker { display: none; }
+    details.item summary::after {
+      content: "+";
+      font-weight: 500;
+      font-size: 1.5rem;
+      color: var(--storm);
+      line-height: 1;
+      flex-shrink: 0;
+    }
+    details.item[open] summary::after { content: "–"; }
+    details.item .answer {
+      padding: 0 0 1.1rem;
+      color: #3e4d5a;
+      max-width: 46rem;
+    }
+
+    .cta-final {
+      background:
+        radial-gradient(ellipse 70% 80% at 100% 0%, rgba(58, 111, 143, 0.35), transparent 55%),
+        var(--navy);
+      color: var(--white);
+      padding: 4.25rem 0;
+      text-align: center;
+    }
+    .cta-final h2 { color: var(--white); }
+    .cta-final .tagline { margin-bottom: 0.85rem; }
+    .cta-final p { color: #C5D4DE; max-width: 34rem; margin: 0 auto 1.75rem; }
+    .cta-final .btn-row { justify-content: center; }
+
+    footer.site {
+      background: var(--navy-deep);
+      color: #C5D4DE;
+      padding: 2.25rem 0 2rem;
+      font-size: 0.95rem;
+    }
+    .foot {
+      display: grid;
+      gap: 1.25rem;
+    }
+    .foot a { color: #D6E6F0; text-decoration: none; }
+    .foot a:hover { color: var(--white); text-decoration: underline; }
+    .foot .legal {
+      border-top: 1px solid rgba(255,255,255,0.12);
+      padding-top: 1.15rem;
+      color: #8AA0B0;
+      font-size: 0.88rem;
+    }
+
+    @media (min-width: 640px) {
+      .wrap { width: min(100% - 3rem, var(--max)); }
+      .problem-grid { grid-template-columns: 1fr 1fr; }
+      .steps { grid-template-columns: repeat(3, 1fr); }
+      .step { grid-template-columns: 1fr; align-content: start; }
+      .benefit-grid { grid-template-columns: 1fr 1fr; }
+      .audience .audience-box { padding: 2.5rem; }
+      .nav-cta { display: inline-flex; }
+    }
+    @media (max-width: 639px) {
+      .nav-cta { display: none; }
+      .nav-phone { font-size: 0.9rem; }
+      section { padding: 3.15rem 0; }
+      .hero-grid { padding: 2.25rem 0 2.35rem; gap: 1.6rem; }
+      .hero-mark { width: min(58vw, 10.5rem); }
+      .hero h1 { font-size: 1.9rem; }
+      .cta-final .btn-row { flex-direction: column; align-items: stretch; }
+      .cta-final .btn { width: 100%; }
+    }
+    @media (min-width: 900px) {
+      .hero-grid {
+        grid-template-columns: 1.15fr 0.85fr;
+        padding: 4.5rem 0 5rem;
+        gap: 3rem;
+      }
+      .benefit-grid { grid-template-columns: repeat(3, 1fr); }
+      .audience .audience-box {
+        grid-template-columns: 1fr 1fr;
+        align-items: center;
+        padding: 3rem 3.25rem;
+        gap: 2.5rem;
+      }
+      .foot {
+        grid-template-columns: 1fr auto;
+        align-items: end;
+      }
+      .foot .legal { grid-column: 1 / -1; }
+    }
+
+    .br-narrow { display: none; }
+    @media (max-width: 699px) {
+      .br-narrow { display: block; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .btn { transition: none; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site">
+    <div class="wrap nav">
+      <a class="brand" href="#top" id="top">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="40" height="40" role="img" aria-hidden="true" focusable="false">
+          <circle cx="256" cy="256" r="256" fill="#0C2340"/>
+          <circle cx="256" cy="256" r="250" fill="none" stroke="#FFFFFF" stroke-width="8"/>
+          <circle cx="196" cy="200" r="50" fill="#FFFFFF"/>
+          <circle cx="256" cy="182" r="64" fill="#FFFFFF"/>
+          <circle cx="324" cy="202" r="48" fill="#FFFFFF"/>
+          <rect x="150" y="200" width="190" height="68" rx="34" fill="#FFFFFF"/>
+          <path d="M256 286 L398 408 L360 408 L256 326 L152 408 L114 408 Z" fill="#FFFFFF"/>
+        </svg>
+        <span class="brand-name">
+          <span class="storm">STORM</span>
+          <span class="oncall">ON CALL</span>
+        </span>
+      </a>
+      <div class="nav-actions">
+        <a class="nav-phone" href="tel:+19294776201">(929) 477-6201</a>
+        <a class="btn btn-primary nav-cta" href="mailto:giovanni@stormoncall.com?subject=Book%20a%20free%20demo">Book a free demo</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="wrap hero-grid">
+        <div>
+          <p class="eyebrow">For storm restoration &amp; roofing contractors</p>
+          <h1 id="hero-title">Missed calls shouldn’t<br>mean missed storm jobs.</h1>
+          <p class="tagline">Never miss a storm lead.</p>
+          <p class="lead">When a homeowner calls and you can’t pick up, Storm On Call immediately texts that caller back, captures the job details, and books the lead — so the work stays with you.</p>
+          <div class="btn-row">
+            <a class="btn btn-primary" href="mailto:giovanni@stormoncall.com?subject=Book%20a%20free%20demo">Book a free demo</a>
+            <a class="btn btn-secondary" href="tel:+19294776201">Call (929) 477-6201</a>
+          </div>
+        </div>
+        <div class="hero-mark" aria-hidden="true">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="Storm On Call">
+            <title>Storm On Call</title>
+            <desc>Original mark: a storm cloud over a roof peak, navy and white. Storm On Call, 2026.</desc>
+            <circle cx="256" cy="256" r="256" fill="#081628"/>
+            <circle cx="256" cy="256" r="248" fill="#0C2340"/>
+            <circle cx="256" cy="256" r="248" fill="none" stroke="#3A6F8F" stroke-width="6"/>
+            <circle cx="196" cy="200" r="50" fill="#FFFFFF"/>
+            <circle cx="256" cy="182" r="64" fill="#FFFFFF"/>
+            <circle cx="324" cy="202" r="48" fill="#FFFFFF"/>
+            <rect x="150" y="200" width="190" height="68" rx="34" fill="#FFFFFF"/>
+            <path d="M256 286 L398 408 L360 408 L256 326 L152 408 L114 408 Z" fill="#FFFFFF"/>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <section class="problem" id="problem" aria-labelledby="problem-title">
+      <div class="wrap">
+        <div class="section-intro">
+          <p class="kicker">The problem</p>
+          <h2 id="problem-title">A missed call during a storm is often a missed job.</h2>
+          <p class="lede">When weather hits, leak and tarp calls come in around the clock. If you’re already on a roof, it’s after hours, or the phone just keeps ringing, a voicemail gives the homeowner every reason to dial the next company they find.</p>
+        </div>
+        <div class="problem-grid">
+          <article class="card">
+            <h3>Storm surges don’t wait for office hours.</h3>
+            <p>Calls spike when crews are already on jobs, after dark, and on weekends. The shop doesn’t have to be closed for a lead to slip away.</p>
+          </article>
+          <article class="card">
+            <h3>Voicemail is a handoff to the competition.</h3>
+            <p>A homeowner with an active leak is not going to sit on a recorded greeting. If they don’t hear back quickly, they keep calling down the list.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="how" id="how-it-works" aria-labelledby="how-title">
+      <div class="wrap">
+        <div class="section-intro">
+          <p class="kicker">How it works</p>
+          <h2 id="how-title">From a missed call <br class="br-narrow">to a booked lead.</h2>
+          <p class="lede">In three steps, Storm On Call covers the calls you can’t get to — and only texts people who already called your business.</p>
+        </div>
+        <div class="steps">
+          <article class="step">
+            <div class="step-num" aria-hidden="true">1</div>
+            <div>
+              <h3>They call your number.</h3>
+              <p>The homeowner dials the number they already have for your shop. If you miss the call, it can be forwarded to Storm On Call.</p>
+            </div>
+          </article>
+          <article class="step">
+            <div class="step-num" aria-hidden="true">2</div>
+            <div>
+              <h3>They get a text back.</h3>
+              <p>We immediately text the person who just called you — a reply, not a cold message — and collect the damage details and photos.</p>
+            </div>
+          </article>
+          <article class="step">
+            <div class="step-num" aria-hidden="true">3</div>
+            <div>
+              <h3>You get the booked lead.</h3>
+              <p>The inspection is placed on your calendar and you’re alerted, so you can follow up and take the work before they call someone else.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="benefits" id="benefits" aria-labelledby="benefits-title">
+      <div class="wrap">
+        <div class="section-intro">
+          <p class="kicker">Benefits</p>
+          <h2 id="benefits-title">Stay on the roof. Keep the lead.</h2>
+          <p class="lede">The service is built for how storm and roofing shops actually work — lean crews, sudden weather, and a phone that does not stop.</p>
+        </div>
+        <div class="benefit-grid">
+          <article class="benefit">
+            <h3>Coverage when you can’t pick up</h3>
+            <p>After hours, during a surge, or mid-job, the missed call still gets a fast, professional text back.</p>
+          </article>
+          <article class="benefit">
+            <h3>Details and photos, not a voicemail</h3>
+            <p>Job information is captured in writing, with room for the homeowner to send pictures of the damage.</p>
+          </article>
+          <article class="benefit">
+            <h3>The lead is booked, not just logged</h3>
+            <p>Inspections go on your calendar, and you get the alert so the next step is already in motion.</p>
+          </article>
+          <article class="benefit">
+            <h3>Your existing number stays in play</h3>
+            <p>Homeowners keep calling the number they already know. You don’t have to reprint trucks or ads to get started.</p>
+          </article>
+          <article class="benefit">
+            <h3>Only people who called you first</h3>
+            <p>Text-backs go to inbound callers, not purchased lists. If they didn’t call your shop, we don’t text them.</p>
+          </article>
+          <article class="benefit">
+            <h3>Set to your shop’s rules</h3>
+            <p>Hours, service area, and how urgent calls should be handled are set around the way you already run the business.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="audience" id="who" aria-labelledby="who-title">
+      <div class="wrap">
+        <div class="audience-box">
+          <div>
+            <p class="kicker" style="color:#9BB8CC;">Who it’s for</p>
+            <h2 id="who-title">Storm restoration and roofing contractors.</h2>
+            <p class="lede">If a missed call can cost you the job, this is built for your shop — especially when weather drives a wave of leak and tarp work.</p>
+          </div>
+          <ul>
+            <li>Storm restoration and emergency roofing crews</li>
+            <li>Shops that get slammed after wind, hail, or heavy rain</li>
+            <li>Owners who still work with their hands and can’t sit on the phone</li>
+            <li>Lean teams without a 24/7 front desk</li>
+            <li>Contractors who want after-hours calls handled without adding a night shift</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="faq" id="faq" aria-labelledby="faq-title">
+      <div class="wrap">
+        <div class="section-intro">
+          <p class="kicker">FAQ</p>
+          <h2 id="faq-title">Common questions.</h2>
+        </div>
+        <details class="item">
+          <summary>Who gets the text?</summary>
+          <div class="answer">Only people who just called your business. Storm On Call sends a text-back to a missed inbound call. It is not a marketing blast, and we do not text people who didn’t call you first.</div>
+        </details>
+        <details class="item">
+          <summary>Do I have to change my phone number?</summary>
+          <div class="answer">No. Homeowners keep calling the number they already use. Missed calls can be forwarded to the service, so you don’t have to change the number on your trucks, yard signs, or ads.</div>
+        </details>
+        <details class="item">
+          <summary>What does the caller experience?</summary>
+          <div class="answer">After a missed call, they receive a prompt text from your shop’s process, can share what happened, send photos of the damage, and get an inspection on your calendar. You are alerted so you can take it from there.</div>
+        </details>
+        <details class="item">
+          <summary>Is this only useful during a storm?</summary>
+          <div class="answer">It’s built for storm restoration and roofing contractors, and it helps most when call volume spikes. It also covers ordinary missed calls — after hours, on weekends, and whenever your crews are already on a job.</div>
+        </details>
+        <details class="item">
+          <summary>How do I get started?</summary>
+          <div class="answer">Book a free demo. Call (929) 477-6201 or email giovanni@stormoncall.com. We’ll walk you through how it works for your shop, hours, and service area.</div>
+        </details>
+      </div>
+    </section>
+
+    <section class="cta-final" id="demo" aria-labelledby="cta-title">
+      <div class="wrap">
+        <p class="tagline">Never miss a storm lead.</p>
+        <h2 id="cta-title">Book a free demo.</h2>
+        <p>See how Storm On Call texts back the people who called your shop, captures the job, and puts the lead on your calendar.</p>
+        <div class="btn-row">
+          <a class="btn btn-primary" href="mailto:giovanni@stormoncall.com?subject=Book%20a%20free%20demo">Email giovanni@stormoncall.com</a>
+          <a class="btn btn-secondary" href="tel:+19294776201">Call (929) 477-6201</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site">
+    <div class="wrap foot">
+      <div>
+        <a class="brand" href="#top" style="margin-bottom:0.85rem; width:fit-content;">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="40" height="40" role="img" aria-hidden="true" focusable="false">
+            <circle cx="256" cy="256" r="256" fill="#0C2340"/>
+            <circle cx="256" cy="256" r="250" fill="none" stroke="#FFFFFF" stroke-width="8"/>
+            <circle cx="196" cy="200" r="50" fill="#FFFFFF"/>
+            <circle cx="256" cy="182" r="64" fill="#FFFFFF"/>
+            <circle cx="324" cy="202" r="48" fill="#FFFFFF"/>
+            <rect x="150" y="200" width="190" height="68" rx="34" fill="#FFFFFF"/>
+            <path d="M256 286 L398 408 L360 408 L256 326 L152 408 L114 408 Z" fill="#FFFFFF"/>
+          </svg>
+          <span class="brand-name">
+            <span class="storm">STORM</span>
+            <span class="oncall">ON CALL</span>
+          </span>
+        </a>
+        <p style="margin:0;">AI missed-call text-back for storm restoration and roofing contractors.</p>
+        <p style="margin:0.35rem 0 0; color:#8AA0B0;">Giovanni Gambino, Founder</p>
+      </div>
+      <div>
+        <p style="margin:0 0 0.25rem;"><a href="tel:+19294776201">(929) 477-6201</a></p>
+        <p style="margin:0 0 0.25rem;"><a href="mailto:giovanni@stormoncall.com">giovanni@stormoncall.com</a></p>
+        <p style="margin:0;"><a href="https://stormoncall.com">stormoncall.com</a></p>
+      </div>
+      <p class="legal">© 2026 Storm On Call. All rights reserved. Text-backs are sent only in reply to people who called the contractor first.</p>
+    </div>
+  </footer>
+</body>
+</html>
