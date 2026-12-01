@@ -531,6 +531,23 @@
       .br-narrow { display: block; }
     }
 
+    .season-bar {
+      background: #0C2340;
+      color: #FFFFFF;
+      border-bottom: 2px solid #D9531E;
+      font-size: 0.9rem;
+      line-height: 1.45;
+      padding: 0.55rem 0;
+      text-align: center;
+    }
+     .season-bar strong {
+      color: #FFD166;
+      font-weight: 700;
+    }
+    @media (max-width: 639px) {
+      .season-bar { font-size: 0.8rem; padding: 0.48rem 0; }
+    }
+
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
       .btn { transition: none; }
@@ -563,6 +580,10 @@
       </div>
     </div>
   </header>
+
+  <div class="season-bar" role="region" aria-label="December Holiday and Winter Storm Coverage">
+    <div class="wrap"><strong>December Holiday &amp; Winter Storm Coverage:</strong> Prepaid pack — $1,000 for 4 booked roof inspections. Keep your existing shop number. 24/7 missed and after-hours text-back coverage.</div>
+  </div>
 
   <main id="main">
     <section class="hero" aria-labelledby="hero-title">
