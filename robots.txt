@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://stormoncall.com/sitemap.xml
