@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0C2340">
+  <title>Break-Even Rate Calculator — See Your Target Hourly Rate | Storm On Call</title>
+  <meta name="description" content="Free planning calculator for roofing, HVAC, plumbing, electrical, and tree contractors. Enter your costs to see your break-even and target hourly rate.">
+  <meta name="robots" content="index,follow">
+  <link rel="canonical" href="https://stormoncall.com/break-even-rate-calculator/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Storm On Call">
+  <meta property="og:title" content="Break-Even Rate Calculator — See Your Target Hourly Rate | Storm On Call">
+  <meta property="og:description" content="Free planning calculator for roofing, HVAC, plumbing, electrical, and tree contractors. Enter your costs to see your break-even and target hourly rate.">
+  <meta property="og:url" content="https://stormoncall.com/break-even-rate-calculator/">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Ccircle cx='256' cy='256' r='256' fill='%230C2340'/%3E%3Ccircle cx='196' cy='200' r='50' fill='%23fff'/%3E%3Ccircle cx='256' cy='182' r='64' fill='%23fff'/%3E%3Ccircle cx='324' cy='202' r='48' fill='%23fff'/%3E%3Crect x='150' y='200' width='190' height='68' rx='34' fill='%23fff'/%3E%3Cpath d='M256 286 L398 408 L360 408 L256 326 L152 408 L114 408 Z' fill='%23fff'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:ital,wght@0,400;0,500;0,600;0,700;1,400&amp;display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --navy: #0C2340;
+      --navy-deep: #081628;
+      --storm: #1E4E79;
+      --steel: #3A6F8F;
+      --slate: #5B6B7C;
+      --mist: #E6EEF3;
+      --rule: #D0D7DE;
+      --white: #FFFFFF;
+      --ink: #0C2340;
+      --max: 72rem;
+      --radius: 0.75rem;
+      --shadow: 0 8px 30px rgba(12, 35, 64, 0.08);
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    html, body { margin: 0; padding: 0; }
+    body {
+      font-family: "Source Sans 3", "Helvetica Neue", Arial, sans-serif;
+      font-size: 1.0625rem;
+      line-height: 1.6;
+      color: var(--ink);
+      background: var(--white);
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+    img, svg { max-width: 100%; display: block; }
+    a { color: var(--storm); }
+    a:hover { color: var(--navy); }
+    h1, h2, h3 { line-height: 1.15; letter-spacing: -0.02em; margin: 0 0 0.75rem; }
+    h1 { font-size: clamp(2.15rem, 5.2vw, 3.2rem); font-weight: 700; }
+    h2 { font-size: clamp(1.35rem, 2.4vw, 1.7rem); font-weight: 700; }
+    h3 { font-size: 1.05rem; font-weight: 700; margin: 0 0 0.65rem; }
+    p { margin: 0 0 1rem; }
+    p:last-child { margin-bottom: 0; }
+
+    .skip {
+      position: absolute; left: -999px; top: 0;
+      background: var(--white); color: var(--navy);
+      padding: 0.5rem 1rem; z-index: 100;
+    }
+    .skip:focus { left: 0.75rem; top: 0.75rem; }
+
+    .wrap { width: min(100% - 2rem, var(--max)); margin-inline: auto; }
+
+    header.site {
+      background: var(--navy); color: var(--white);
+      position: sticky; top: 0; z-index: 20;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+    .nav {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 1rem; min-height: 4.25rem;
+    }
+    .brand {
+      display: flex; align-items: center; gap: 0.7rem;
+      text-decoration: none; color: var(--white);
+    }
+    .brand svg { width: 2.5rem; height: 2.5rem; flex-shrink: 0; }
+    .brand-name { display: flex; flex-direction: column; line-height: 1; }
+    .brand-name .storm { font-weight: 700; font-size: 1.05rem; letter-spacing: 0.14em; }
+    .brand-name .oncall {
+      font-weight: 700; font-size: 0.68rem; letter-spacing: 0.28em;
+      color: #9BB8CC; margin-top: 0.2rem;
+    }
+    .nav-actions { display: flex; align-items: center; gap: 0.6rem; }
+    .nav-phone {
+      color: var(--white); text-decoration: none; font-weight: 600;
+      font-size: 0.95rem; letter-spacing: 0.01em; white-space: nowrap;
+    }
+    .nav-phone:hover { color: var(--mist); }
+    .nav-cta { display: none; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 0.4rem;
+      text-decoration: none; font-weight: 600; font-size: 1rem; line-height: 1;
+      padding: 0.9rem 1.25rem; border-radius: 0.5rem; border: 2px solid transparent;
+      transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+      font-family: inherit; cursor: pointer;
+    }
+    .btn:focus-visible, a:focus-visible, button:focus-visible, input:focus-visible {
+      outline: 3px solid #7EB6D4; outline-offset: 3px;
+    }
+    .btn-primary { background: var(--white); color: var(--navy); }
+    .btn-primary:hover { background: var(--mist); color: var(--navy); }
+    .btn-solid {
+      background: var(--navy); color: var(--white); border-color: var(--navy);
+    }
+    .btn-solid:hover { background: var(--storm); border-color: var(--storm); color: var(--white); }
+    .btn-ghost {
+      background: transparent; color: var(--navy); border-color: var(--navy);
+    }
+    .btn-ghost:hover { background: var(--navy); color: var(--white); }
+
+    .hero {
+      background:
+        radial-gradient(ellipse 80% 70% at 80% 10%, rgba(58, 111, 143, 0.35), transparent 55%),
+        radial-gradient(ellipse 60% 50% at 10% 90%, rgba(30, 78, 121, 0.45), transparent 50%),
+        var(--navy);
+      color: var(--white);
+      padding: 2.75rem 0 3.25rem;
+    }
+    .eyebrow {
+      display: inline-block; font-size: 0.78rem; font-weight: 700;
+      letter-spacing: 0.14em; text-transform: uppercase; color: #9BB8CC;
+      margin-bottom: 0.85rem;
+    }
+    .hero h1 { color: var(--white); max-width: 18ch; }
+    .hero .lead {
+      color: #C5D4DE; font-size: 1.08rem; max-width: 42rem; margin: 1rem 0 0;
+    }
+
+    .calc-section { background: var(--mist); padding: 2rem 0 3.25rem; margin-top: 0; }
+    .layout {
+      display: grid; gap: 1.35rem; margin-top: -2.4rem;
+    }
+    .card {
+      background: var(--white); border: 1px solid var(--rule);
+      border-radius: var(--radius); padding: 1.4rem 1.45rem 1.5rem;
+      box-shadow: var(--shadow);
+    }
+    .privacy-note {
+      font-size: 0.92rem; color: #3e4d5a; margin: 0 0 1.1rem;
+      background: #eef5f9; border: 1px solid #c9dae6; border-radius: 0.5rem;
+      padding: 0.7rem 0.85rem;
+    }
+    .support { font-size: 0.95rem; color: var(--slate); margin: 0 0 1rem; }
+    fieldset {
+      border: 0; margin: 0 0 1.15rem; padding: 0;
+    }
+    legend, .group-title {
+      font-weight: 700; font-size: 1.02rem; color: var(--navy);
+      padding: 0; margin: 0 0 0.7rem;
+    }
+    .grid-fields {
+      display: grid; gap: 0.7rem 0.85rem;
+    }
+    .form-field label {
+      display: block; font-size: 0.8rem; font-weight: 700;
+      margin-bottom: 0.22rem; color: var(--navy);
+    }
+    .form-field .hint {
+      display: block; font-size: 0.75rem; font-weight: 500; color: var(--slate);
+      margin-top: 0.18rem;
+    }
+    .form-field input {
+      width: 100%; font-family: inherit; font-size: 1rem; line-height: 1.3;
+      padding: 0.55rem 0.7rem; border: 1px solid var(--rule);
+      border-radius: 0.4rem; color: var(--ink); background: var(--white);
+    }
+    .form-field input:focus {
+      outline: 3px solid #7EB6D4; outline-offset: 0; border-color: var(--steel);
+    }
+    .form-field input[aria-invalid="true"] { border-color: #9B1C2C; }
+    .field-error, .calc-error {
+      color: #9B1C2C; font-size: 0.85rem; font-weight: 600; margin: 0.55rem 0 0;
+    }
+    .field-error { display: none; font-weight: 500; margin: 0.18rem 0 0; }
+    .form-field.has-error .field-error { display: block; }
+    .actions { display: flex; flex-wrap: wrap; gap: 0.7rem; margin-top: 0.35rem; }
+    .actions .btn-solid { min-width: 12rem; }
+
+    .results h2 { margin-bottom: 0.35rem; }
+    .kpis {
+      display: grid; gap: 0.75rem; margin: 1rem 0;
+    }
+    .kpi {
+      border: 1px solid var(--rule); border-radius: 0.6rem; padding: 0.85rem 0.95rem;
+      background: #f8fbfd;
+    }
+    .kpi.highlight {
+      background: var(--navy); color: var(--white); border-color: var(--navy);
+    }
+    .kpi .label { font-size: 0.78rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: var(--slate); margin: 0 0 0.25rem; }
+    .kpi.highlight .label { color: #9BB8CC; }
+    .kpi .value { font-size: 1.45rem; font-weight: 700; line-height: 1.2; color: var(--navy); }
+    .kpi.highlight .value { color: var(--white); }
+    .kpi .sub { font-size: 0.85rem; color: #3e4d5a; margin-top: 0.25rem; }
+    .kpi.highlight .sub { color: #C5D4DE; }
+    .warn {
+      background: #fff3cd; border: 1px solid #e0c36a; border-radius: 0.5rem;
+      padding: 0.8rem 0.9rem; margin: 0.75rem 0 0; color: #3a2e08;
+    }
+    .oknote {
+      background: #e8f3ec; border: 1px solid #9bc9aa; border-radius: 0.5rem;
+      padding: 0.8rem 0.9rem; margin: 0.75rem 0 0; color: #0C5C3A;
+    }
+    .disclaimer {
+      font-size: 0.9rem; color: #3e4d5a; margin: 1rem 0 0;
+      border-top: 1px solid var(--rule); padding-top: 0.9rem;
+    }
+    .placeholder { color: var(--slate); }
+
+    /* CONTRACTOR CTA BLOCK: soft link to the existing Storm On Call contractor page.
+       Final CTA copy may be updated later. No offer, price, or paid upsell. */
+    .soft-cta {
+      margin: 1.25rem 0 0; font-size: 0.95rem; color: #3e4d5a;
+    }
+
+    footer.site {
+      background: var(--navy-deep); color: #C5D4DE;
+      padding: 2.25rem 0 2rem; font-size: 0.95rem;
+    }
+    .foot { display: grid; gap: 1.25rem; }
+    .foot a { color: #D6E6F0; text-decoration: none; }
+    .foot a:hover { color: var(--white); text-decoration: underline; }
+    .foot .legal {
+      border-top: 1px solid rgba(255,255,255,0.12);
+      padding-top: 1.15rem; color: #8AA0B0; font-size: 0.88rem;
+    }
+
+    @media (min-width: 640px) {
+      .wrap { width: min(100% - 3rem, var(--max)); }
+      .nav-cta { display: inline-flex; }
+      .grid-fields { grid-template-columns: 1fr 1fr; }
+      .kpis { grid-template-columns: 1fr 1fr; }
+      .kpi.wide { grid-column: 1 / -1; }
+    }
+    @media (max-width: 639px) {
+      .nav-cta { display: none; }
+      .nav-phone { font-size: 0.9rem; }
+      .nav { min-height: 3.55rem; }
+      .hero { padding: 1.75rem 0 2.15rem; }
+      .hero h1 { font-size: 1.7rem; }
+      .calc-section { padding: 1.5rem 0 2.4rem; }
+      .card { padding: 1.1rem 1rem 1.2rem; }
+      .actions .btn { width: 100%; }
+    }
+    @media (min-width: 900px) {
+      .layout { grid-template-columns: 1.05fr 0.95fr; align-items: start; }
+      .foot { grid-template-columns: 1fr auto; align-items: end; }
+      .foot .legal { grid-column: 1 / -1; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .btn { transition: none; }
+    }
+
+    /* Print: keep the planning-only disclaimer and results visible. */
+    @media print {
+      header.site, .nav-actions, .actions, .soft-cta, .skip, .hero .eyebrow { display: none !important; }
+      body { background: #fff; color: #111; }
+      .hero { background: none; color: #111; padding: 0 0 0.75rem; }
+      .hero h1, .hero .lead { color: #111; max-width: none; }
+      .calc-section { background: #fff; padding: 0; margin: 0; }
+      .layout { margin: 0; display: block; }
+      .card { box-shadow: none; border: 1px solid #ccc; break-inside: avoid; margin-bottom: 1rem; }
+      .privacy-note, .disclaimer, .results, .warn, .oknote, .kpis, .kpi { display: block; }
+      .kpis { display: grid; grid-template-columns: 1fr 1fr; }
+      .kpi.highlight { background: #f2f2f2; color: #111; border-color: #ccc; }
+      .kpi.highlight .label, .kpi.highlight .value, .kpi.highlight .sub { color: #111; }
+      .disclaimer { display: block !important; color: #111; }
+      footer.site { background: none; color: #333; padding: 1rem 0 0; }
+      .foot a { color: #111; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site">
+    <div class="wrap nav">
+      <a class="brand" href="/">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="40" height="40" role="img" aria-hidden="true" focusable="false">
+          <circle cx="256" cy="256" r="256" fill="#0C2340"/>
+          <circle cx="256" cy="256" r="250" fill="none" stroke="#FFFFFF" stroke-width="8"/>
+          <circle cx="196" cy="200" r="50" fill="#FFFFFF"/>
+          <circle cx="256" cy="182" r="64" fill="#FFFFFF"/>
+          <circle cx="324" cy="202" r="48" fill="#FFFFFF"/>
+          <rect x="150" y="200" width="190" height="68" rx="34" fill="#FFFFFF"/>
+          <path d="M256 286 L398 408 L360 408 L256 326 L152 408 L114 408 Z" fill="#FFFFFF"/>
+        </svg>
+        <span class="brand-name">
+          <span class="storm">STORM</span>
+          <span class="oncall">ON CALL</span>
+        </span>
+      </a>
+      <div class="nav-actions">
+        <a class="nav-phone" href="tel:+19294776201">(929) 477-6201</a>
+        <a class="btn btn-primary nav-cta" href="mailto:giovanni@stormoncall.com?subject=Book%20a%20demo">Book a demo</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="wrap">
+        <p class="eyebrow">Break-Even Rate Calculator</p>
+        <h1 id="hero-title">Know your real number before you quote.</h1>
+        <p class="lead">This free calculator is for independent roofing, HVAC, plumbing, electrical, and tree contractors who set their own prices. Enter your monthly overhead, the salary you need, and the hours you actually bill. It uses those figures — your own costs, not anyone else's — to calculate your break-even hourly rate and a target rate at the margin you choose. If you also enter what you charge now, it will show whether that rate sits below break-even, based on the numbers you entered.</p>
+      </div>
+    </section>
+
+    <section class="calc-section">
+      <div class="wrap layout">
+        <div class="card" id="calculator">
+          <h2>Enter your costs</h2>
+          <p class="privacy-note">Your numbers stay in your browser; nothing is sent or saved.</p>
+          <p class="support">Free to use. Enter your costs to see your break-even and target rate.</p>
+
+          <fieldset>
+            <legend>Monthly overhead</legend>
+            <div class="grid-fields">
+              <div class="form-field">
+                <label for="rent">Shop or office rent</label>
+                <input id="rent" name="rent" type="number" inputmode="decimal" min="0" step="any" value="0">
+              </div>
+              <div class="form-field">
+                <label for="insurance">Insurance</label>
+                <input id="insurance" name="insurance" type="number" inputmode="decimal" min="0" step="any" value="0">
+              </div>
+              <div class="form-field">
+                <label for="vehicle">Vehicle</label>
+                <input id="vehicle" name="vehicle" type="number" inputmode="decimal" min="0" step="any" value="0">
+              </div>
+              <div class="form-field">
+                <label for="tools">Tools</label>
+                <input id="tools" name="tools" type="number" inputmode="decimal" min="0" step="any" value="0">
+              </div>
+              <div class="form-field">
+                <label for="health">Health coverage</label>
+                <input id="health" name="health" type="number" inputmode="decimal" min="0" step="any" value="0">
+              </div>
+              <div class="form-field">
+                <label for="admin">Admin</label>
+                <input id="admin" name="admin" type="number" inputmode="decimal" min="0" step="any" value="0">
+              </div>
+              <div class="form-field">
+                <label for="software">Software</label>
+                <input id="software" name="software" type="number" inputmode="decimal" min="0" step="any" value="0">
+              </div>
+              <div class="form-field">
+                <label for="other">Other monthly costs</label>
+                <input id="other" name="other" type="number" inputmode="decimal" min="0" step="any" value="0">
+              </div>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend>Salary, hours, and margin</legend>
+            <div class="grid-fields">
+              <div class="form-field">
+                <label for="targetSalary">Annual salary you need</label>
+                <input id="targetSalary" name="targetSalary" type="number" inputmode="decimal" min="0" step="any" value="0">
+              </div>
+              <div class="form-field">
+                <label for="billableHoursPerWeek">Billable hours per week</label>
+                <input id="billableHoursPerWeek" name="billableHoursPerWeek" type="number" inputmode="decimal" min="0" step="any" value="">
+                <span class="hint">Hours you actually bill, not hours on the clock.</span>
+              </div>
+              <div class="form-field">
+                <label for="workingWeeksPerYear">Working weeks per year</label>
+                <input id="workingWeeksPerYear" name="workingWeeksPerYear" type="number" inputmode="decimal" min="0" step="any" value="48">
+              </div>
+              <div class="form-field">
+                <label for="targetMarginPct">Target margin (%)</label>
+                <input id="targetMarginPct" name="targetMarginPct" type="number" inputmode="decimal" min="0" max="99.99" step="any" value="20">
+                <span class="hint">Margin is not the same as markup. The results show both.</span>
+              </div>
+              <div class="form-field">
+                <label for="currentHourlyRate">What you charge now ($/hour, optional)</label>
+                <input id="currentHourlyRate" name="currentHourlyRate" type="number" inputmode="decimal" min="0" step="any" value="">
+              </div>
+            </div>
+          </fieldset>
+
+          <div class="actions">
+            <button class="btn btn-solid" id="calc-btn" type="button">Calculate your rate</button>
+            <button class="btn btn-ghost" id="print-btn" type="button" hidden>Print results</button>
+          </div>
+          <p class="calc-error" id="calc-error" role="alert" hidden></p>
+        </div>
+
+        <div class="card results" id="results-card">
+          <h2 id="results-title">Your planning rates</h2>
+          <div id="results" aria-live="polite">
+            <p class="placeholder">Enter your figures and choose “Calculate your rate” to see your break-even and target hourly rates. Nothing is sent or saved.</p>
+          </div>
+          <p class="disclaimer" id="disclaimer">Estimates for planning only, based on the numbers you enter. This calculator is not financial, tax, accounting, or legal advice. Rates and prices are computed from your own costs; they are not market or competitor prices.</p>
+        </div>
+      </div>
+      <div class="wrap">
+        <!-- CONTRACTOR CTA BLOCK: soft link to the existing Storm On Call contractor page. Final CTA copy may be updated later. -->
+        <p class="soft-cta">Storm On Call helps storm restoration and roofing contractors keep missed storm calls from going unanswered. <a href="https://stormoncall.com/">Learn more on the Storm On Call home page</a>.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site">
+    <div class="wrap foot">
+      <div>
+        <a class="brand" href="/" style="margin-bottom:0.85rem; width:fit-content;">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="40" height="40" role="img" aria-hidden="true" focusable="false">
+            <circle cx="256" cy="256" r="256" fill="#0C2340"/>
+            <circle cx="256" cy="256" r="250" fill="none" stroke="#FFFFFF" stroke-width="8"/>
+            <circle cx="196" cy="200" r="50" fill="#FFFFFF"/>
+            <circle cx="256" cy="182" r="64" fill="#FFFFFF"/>
+            <circle cx="324" cy="202" r="48" fill="#FFFFFF"/>
+            <rect x="150" y="200" width="190" height="68" rx="34" fill="#FFFFFF"/>
+            <path d="M256 286 L398 408 L360 408 L256 326 L152 408 L114 408 Z" fill="#FFFFFF"/>
+          </svg>
+          <span class="brand-name">
+            <span class="storm">STORM</span>
+            <span class="oncall">ON CALL</span>
+          </span>
+        </a>
+        <p style="margin:0;">AI missed-call text-back for storm restoration and roofing contractors.</p>
+        <p style="margin:0.35rem 0 0; color:#8AA0B0;">Giovanni Gambino d/b/a Storm On Call</p>
+      </div>
+      <div>
+        <p style="margin:0 0 0.25rem;"><a href="tel:+19294776201">(929) 477-6201</a></p>
+        <p style="margin:0 0 0.25rem;"><a href="mailto:giovanni@stormoncall.com">giovanni@stormoncall.com</a></p>
+        <p style="margin:0 0 0.25rem;"><a href="https://stormoncall.com">stormoncall.com</a></p>
+        <p style="margin:0 0 0.25rem;"><a href="/terms/">Service Terms</a></p>
+        <p style="margin:0;"><a href="/privacy/">Privacy Policy</a></p>
+      </div>
+      <p class="legal">© 2026 Storm On Call. All rights reserved. <a href="/terms/">Service Terms</a>. <a href="/privacy/">Privacy Policy</a>. Text-backs are sent only in reply to people who called the contractor first.</p>
+    </div>
+  </footer>
+
+  <script src="calc.js"></script>
+  <script>
+    (function () {
+      var calc = window.BreakEvenCalc;
+      var fields = calc.COST_FIELDS;
+      var errorEl = document.getElementById('calc-error');
+      var resultsEl = document.getElementById('results');
+      var printBtn = document.getElementById('print-btn');
+
+      function val(id) {
+        var el = document.getElementById(id);
+        return el ? el.value : '';
+      }
+      function numOrEmpty(raw) {
+        var t = String(raw).trim();
+        if (t === '') return null;
+        return t;
+      }
+      function usd(n) {
+        return '$' + Number(n).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      }
+      function showError(msg) {
+        errorEl.hidden = !msg;
+        errorEl.textContent = msg || '';
+      }
+      function gather() {
+        var monthly = {};
+        for (var i = 0; i < fields.length; i++) {
+          var raw = val(fields[i]);
+          monthly[fields[i]] = raw === '' ? 0 : raw;
+        }
+        var currentRaw = numOrEmpty(val('currentHourlyRate'));
+        var input = {
+          monthlyCosts: monthly,
+          targetSalary: val('targetSalary') === '' ? 0 : val('targetSalary'),
+          billableHoursPerWeek: val('billableHoursPerWeek'),
+          workingWeeksPerYear: val('workingWeeksPerYear') === '' ? 48 : val('workingWeeksPerYear'),
+          targetMarginPct: val('targetMarginPct') === '' ? 20 : val('targetMarginPct')
+        };
+        if (currentRaw != null) input.currentHourlyRate = currentRaw;
+        return input;
+      }
+      function render(rates) {
+        var html = '';
+        html += '<div class="kpis">';
+        html += '<div class="kpi"><p class="label">Monthly overhead</p><p class="value">' + usd(rates.monthlyOverhead) + '</p></div>';
+        html += '<div class="kpi"><p class="label">Annual cost</p><p class="value">' + usd(rates.annualCost) + '</p><p class="sub">Overhead × 12 plus the annual salary you entered</p></div>';
+        html += '<div class="kpi"><p class="label">Billable hours / year</p><p class="value">' + rates.annualBillableHours + '</p></div>';
+        html += '<div class="kpi highlight"><p class="label">Break-even rate</p><p class="value">' + usd(rates.breakEvenHourly) + '/hr</p></div>';
+        html += '<div class="kpi highlight wide"><p class="label">Target rate</p><p class="value">' + usd(rates.targetHourly) + '/hr</p>';
+        html += '<p class="sub">' + rates.targetMarginPct + '% margin is the same as ' + rates.equivalentMarkupPct + '% markup</p></div>';
+        html += '</div>';
+        if (rates.currentHourlyRate != null) {
+          if (rates.currentBelowBreakEven) {
+            html += '<p class="warn">Based on the numbers you entered, your current rate (' + usd(rates.currentHourlyRate) + '/hr) is below your break-even rate (' + usd(rates.breakEvenHourly) + '/hr).</p>';
+          } else {
+            html += '<p class="oknote">Based on the numbers you entered, your current rate (' + usd(rates.currentHourlyRate) + '/hr) is at or above your break-even rate (' + usd(rates.breakEvenHourly) + '/hr).</p>';
+          }
+        }
+        resultsEl.innerHTML = html;
+        printBtn.hidden = false;
+      }
+      function run() {
+        showError('');
+        try {
+          var rates = calc.computeRates(gather());
+          render(rates);
+        } catch (e) {
+          printBtn.hidden = true;
+          resultsEl.innerHTML = '<p class="placeholder">Enter your figures and choose “Calculate your rate” to see your break-even and target hourly rates. Nothing is sent or saved.</p>';
+          showError('Check your entries. Hours and weeks must be greater than zero, margin must be under 100, and every amount must be zero or a positive number.');
+        }
+      }
+      document.getElementById('calc-btn').addEventListener('click', run);
+      printBtn.addEventListener('click', function () { window.print(); });
+    })();
+  </script>
+</body>
+</html>
