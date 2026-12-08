@@ -216,6 +216,17 @@
       margin: 1.25rem 0 0; font-size: 0.95rem; color: #3e4d5a;
     }
 
+    /* RATE CTA BLOCK: shown in results after a valid calculation.
+       Uses the computed break-even rate client-side only. No form, storage, or tracking. */
+    .rate-cta {
+      margin: 1rem 0 0; padding: 0.95rem 1rem; border-radius: 0.6rem;
+      background: #eef5f9; border: 1px solid #c9dae6; color: #1f2d38;
+    }
+    .rate-cta .rate-cta-title { font-weight: 700; color: var(--navy); font-size: 1.05rem; margin: 0 0 0.35rem; }
+    .rate-cta p { margin: 0 0 0.6rem; }
+    .rate-cta .rate-cta-actions { display: flex; flex-wrap: wrap; gap: 0.6rem; margin: 0.25rem 0 0; }
+    @media (max-width: 639px) { .rate-cta .rate-cta-actions .btn { width: 100%; } }
+
     footer.site {
       background: var(--navy-deep); color: #C5D4DE;
       padding: 2.25rem 0 2rem; font-size: 0.95rem;
@@ -257,7 +268,7 @@
 
     /* Print: keep the planning-only disclaimer and results visible. */
     @media print {
-      header.site, .nav-actions, .actions, .soft-cta, .skip, .hero .eyebrow { display: none !important; }
+      header.site, .nav-actions, .actions, .soft-cta, .rate-cta, .skip, .hero .eyebrow { display: none !important; }
       body { background: #fff; color: #111; }
       .hero { background: none; color: #111; padding: 0 0 0.75rem; }
       .hero h1, .hero .lead { color: #111; max-width: none; }
@@ -495,6 +506,14 @@
           } else {
             html += '<p class="oknote">Based on the numbers you entered, your current rate (' + usd(rates.currentHourlyRate) + '/hr) is at or above your break-even rate (' + usd(rates.breakEvenHourly) + '/hr).</p>';
           }
+        }
+        // RATE CTA BLOCK: computed rate is used in-page only; nothing is sent or saved.
+        if (rates.breakEvenHourly > 0) {
+          html += '<div class="rate-cta" id="rate-cta">';
+          html += '<p class="rate-cta-title">Based on the numbers you entered, your estimated break-even rate is ' + usd(rates.breakEvenHourly) + '/hr.</p>';
+          html += '<p>A missed call during a storm is often a missed job. Storm On Call sends an automatic, professional text back when you miss a call \u2014 after hours, during a surge, or mid-job. Built for storm restoration and roofing contractors.</p>';
+          html += '<p class="rate-cta-actions"><a class="btn btn-solid" href="mailto:giovanni@stormoncall.com?subject=Book%20a%20demo">Book a demo</a></p>';
+          html += '</div>';
         }
         resultsEl.innerHTML = html;
         printBtn.hidden = false;
